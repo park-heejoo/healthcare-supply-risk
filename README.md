@@ -2,7 +2,7 @@
 
 **3년 뒤 의료기관 수가 3% 이상 줄어들 지역을 미리 찾을 수 있을까?** 서울을 제외한 227개 시군구에서 의원·병원·종합병원·보건소·보건의료원 수를 연도별로 합산하고, 향후 공급 감소 위험이 큰 지역을 순위로 표시했다.
 
-[실제 연구 대시보드](https://medical-supply-heejoo-2026.ruralsong8.chatgpt.site/) · [대시보드 소스와 예제](dashboard/) · [연구 설계와 변수 비교](docs/study-design.md) · [성능과 지역별 한계](docs/analysis.md)
+[실제 연구 대시보드]([https://medical-supply-heejoo-2026.ruralsong8.chatgpt.site/](https://park-heejoo.github.io/healthcare-supply-risk/)) · [대시보드 소스와 예제](dashboard/) · [연구 설계와 변수 비교](docs/study-design.md) · [성능과 지역별 한계](docs/analysis.md)
 
 후속 평가에서 팀 선정 조합의 평균정밀도(AP)는 **0.522**로 인구 규모 기준선의 **0.366**보다 높았다. 그러나 해마다 상위 23곳을 선정하면 실제로 공급이 감소한 시·구 22건을 모두 놓쳤다. [지역 유형별 순위 분석](docs/analysis.md)에서는 같은 지역의 전국 순위와 시·구 내 순위를 함께 비교한다.
 
