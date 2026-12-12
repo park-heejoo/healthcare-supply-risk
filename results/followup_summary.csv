@@ -1,0 +1,9 @@
+﻿생성,예측,AP_평균,ROC_AUC_평균,Brier_평균,Precision_top10_평균,Recall_top10_평균,F1_top10_평균,AP_연도간표준편차,AP_최종_2021,AP_최종_2022,AP_2021+2022합산
+member_soyul_distance_support,member_soyul_group_ridge,0.523,0.836,0.119,0.536,0.292,0.378,0.098,0.593,0.454,0.515
+member_hyoeun_region_borderline_smote,member_soyul_group_ridge,0.522,0.835,0.12,0.543,0.296,0.383,0.091,0.586,0.457,0.513
+base_none,member_soyul_group_ridge,0.52,0.835,0.117,0.565,0.308,0.399,0.09,0.584,0.457,0.507
+member_hyoeun_region_borderline_smote,member_heejoo_flowadd,0.511,0.846,0.121,0.601,0.329,0.425,0.081,0.569,0.454,0.498
+base_none,base_logistic,0.505,0.83,0.123,0.522,0.285,0.369,0.007,0.509,0.5,0.495
+member_heejoo_flowsmote_ord,member_heejoo_flowadd,0.489,0.841,0.12,0.558,0.305,0.394,0.067,0.537,0.442,0.481
+member_jeongwon_copula,member_jeongwon_randomforest,0.476,0.838,0.123,0.5,0.274,0.354,0.046,0.508,0.444,0.463
+member_hyoeun_region_borderline_smote,member_hyoeun_group_ridge_logistic,0.466,0.835,0.125,0.522,0.285,0.369,0.063,0.511,0.421,0.462

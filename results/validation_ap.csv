@@ -1,0 +1,7 @@
+﻿생성,base_lgbm,base_logistic,member_heejoo_flowadd,member_hyoeun_group_ridge_logistic,member_jeongwon_randomforest,member_soyul_group_ridge
+base_none,0.336,0.38,0.45,0.413,0.379,0.465
+base_smote,0.343,0.362,0.455,0.416,0.369,0.46
+member_heejoo_flowsmote_ord,0.375,0.375,0.463,0.402,0.379,0.463
+member_hyoeun_region_borderline_smote,0.357,0.376,0.469,0.43,0.38,0.472
+member_jeongwon_copula,0.36,0.378,0.453,0.408,0.373,0.455
+member_soyul_distance_support,0.345,0.358,0.454,0.413,0.359,0.456

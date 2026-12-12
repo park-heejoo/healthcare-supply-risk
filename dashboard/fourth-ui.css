@@ -1,0 +1,50 @@
+/* Fourth directive v6 (2026-11-29). Existing canvas, materials, chips and research
+   palette are deliberately inherited. These are shared component corrections. */
+:root{
+ --region-map-1:#35A7FF;--region-graph-1:#1768B8;--region-name-1:#205683;
+ --region-map-2:#F94144;--region-graph-2:#C62437;--region-name-2:#A72132;
+ --region-map-3:#AB60F4;--region-graph-3:#7736C9;--region-name-3:#69319E;
+ --national-map-offset:-16px;
+}
+/* §1,13. Content-sized controls and unchanged, aligned table-cell insets. */
+#national-content .national-table button{width:fit-content;max-width:100%;min-width:0;padding:6px 12px;text-align:left;justify-content:flex-start;word-break:keep-all;overflow-wrap:anywhere}
+/* §2,9. One explicit paragraph break; equal spacing between the bounding rules. */
+.empty-paths>div{padding-inline:24px}
+.empty-analysis .mode-explanation{padding:24px 0;margin:0;border-top:1px solid var(--line)}
+.empty-analysis .mode-explanation h3{margin:0 0 10px}
+.empty-analysis .mode-explanation p{margin:0}
+.empty-analysis{padding-bottom:0}
+#workspace:not(.has-selection) #national{margin-top:0}
+/* §3. Target both states explicitly; avoid ID specificity pinning the arrow down. */
+#national:not([open])>summary::after,details.methods:not([open])>summary::after,.hierarchy:not([open])>summary::after{transform:rotate(45deg)}
+#national[open]>summary::after,details.methods[open]>summary::after,.hierarchy[open]>summary::after{transform:rotate(225deg)}
+/* §5. Reduce only the first section's gap; common body indent is unchanged. */
+.methods>.methods-content{padding-top:4px}
+/* The legend and the footer rule share the map panel's content width.
+   Keep the map height stable and let whole, full-size entries wrap. */
+#legend{min-height:calc(26px + (var(--ui-size) - 2px)*2.8);justify-content:flex-end;min-width:0}
+.legend.legend-primary,.legend-tail,.legend-notes{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:10px 16px;max-width:100%}
+.legend-tail{flex:0 0 100%}
+.legend-notes{flex:0 0 auto}
+.legend-context{flex:none;white-space:nowrap}
+.legend-primary:is([data-metric="worse"],[data-metric="priority"]) .legend-tail{flex-basis:auto}
+/* The second line keeps its own 16px gaps. For single-line keys the two
+   context entries also belong to the first line. */
+.legend-primary:is([data-metric="outcome"],[data-metric="score"],[data-metric="rank"],
+                   [data-metric="rate"],[data-metric="percap"],[data-metric="distance"],
+                   [data-metric="deltaDistance"],[data-metric="worse"],[data-metric="priority"]),
+.legend-primary:is([data-metric="worse"],[data-metric="priority"]) .legend-notes{column-gap:24px}
+.legend-primary>.legend-item:nth-last-child(2) .legend-tooltip{left:auto;right:0}
+/* §10. Shape, geographic hit targets and marker overlay move as one SVG. */
+.map-svg[data-national-view="true"]{transform:translateY(var(--national-map-offset))}
+/* §11. Legend starts at the dropdown's WHITE OUTER EDGE, not its text inset. */
+.chart-options+.series-legend{margin-left:0;padding-left:0;justify-content:flex-start;align-self:flex-start;width:100%}
+/* §12. Keep the common zero label; discard the direction-label row's space. */
+.distance-three-column .distance-axis{min-height:22px;padding-top:0}
+/* §13. Clip the scrolled body at the sticky header baseline, including its
+   four rounded corners. Keep the original header fill and radius. */
+#national-content .table-wrap{border-radius:20px 20px 0 0;isolation:isolate;overflow:auto;overflow-anchor:none}
+#national-content thead{position:sticky;top:0;z-index:3;clip-path:inset(0 round 20px);background:#e7eddf}
+#national-content thead th{position:static;background:transparent}
+
+#national-content tbody{clip-path:inset(var(--table-body-clip-top,0px) 0 0)}

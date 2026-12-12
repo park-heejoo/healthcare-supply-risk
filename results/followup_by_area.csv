@@ -1,0 +1,13 @@
+﻿생성,예측,군_양성비율,군_AP,군_발견율,군_상위10%안_지역수,시구_양성비율,시구_AP,시구_발견율,시구_상위10%안_지역수
+base_none,base_logistic,0.378,0.582,0.372,21.0,0.076,0.274,0.038,2.0
+base_none,member_soyul_group_ridge,0.378,0.609,0.423,21.5,0.076,0.245,0.0,1.5
+member_heejoo_flowsmote_ord,member_heejoo_flowadd,0.378,0.597,0.416,21.0,0.076,0.27,0.0,2.0
+member_hyoeun_region_borderline_smote,member_heejoo_flowadd,0.378,0.603,0.449,21.0,0.076,0.274,0.0,2.0
+member_hyoeun_region_borderline_smote,member_hyoeun_group_ridge_logistic,0.378,0.523,0.389,22.5,0.076,0.268,0.0,0.5
+member_hyoeun_region_borderline_smote,member_soyul_group_ridge,0.378,0.609,0.407,21.167,0.076,0.25,0.0,1.833
+member_jeongwon_copula,member_jeongwon_randomforest,0.378,0.537,0.36,21.167,0.076,0.298,0.026,1.833
+member_soyul_distance_support,member_soyul_group_ridge,0.378,0.608,0.401,21.333,0.076,0.252,0.0,1.667
+기준,군여부만,0.378,0.378,0.16,23.0,0.076,0.076,0.0,0.0
+기준,규모만_로지스틱,0.378,0.374,0.226,23.0,0.076,0.291,0.0,0.0
+기준,전부_감소안함,0.378,0.378,0.064,9.0,0.076,0.076,0.111,14.0
+기준,추세_로지스틱,0.378,0.347,0.209,21.0,0.076,0.197,0.056,2.0

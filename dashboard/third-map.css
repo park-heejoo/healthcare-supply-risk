@@ -1,0 +1,18 @@
+/* Third UI pass: semantic map fills stay unchanged; selection is a separate layer. */
+:root{
+ --region-map-1:#36a9e1;--region-map-2:#f94144;--region-map-3:#9b5de5;
+ --map-marker-size:8;--map-marker-outline-width:1.2;--map-highlight-width:1.2;--map-highlight-halo-width:2;
+}
+#map-selection-markers,#map-selection-markers *{pointer-events:none!important}
+.map-svg #map-selection-markers path{fill:none;cursor:default;stroke-linejoin:round;stroke-linecap:round;filter:none}
+.map-svg #map-selection-markers .selection-boundary-halo{stroke:#fff}
+.map-svg #map-selection-markers .selection-boundary{stroke:var(--selection-map-color)}
+.map-svg #map-selection-markers .selection-marker-dot{fill:var(--selection-map-color);stroke:#fff;filter:drop-shadow(0 1px 1px #18312618)}
+.legend.legend-primary,.legend.legend-secondary{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:9px 16px}
+.legend.legend-primary .legend-item{flex:0 0 auto;width:auto;min-width:0;grid-column:auto;gap:6px}
+.legend.legend-secondary{width:100%;flex:none}
+.legend-primary .legend-item:nth-child(3n) .legend-tooltip{left:0;right:auto}
+.legend-primary .legend-item:last-child .legend-tooltip{left:auto;right:0}
+#map .tooltip{position:absolute;display:flex;flex-direction:column;gap:5px;max-width:min(320px,calc(100% - 16px));padding:12px 15px;background:rgb(255 255 255 / .92);color:#35443a;border:0;border-radius:14px;box-shadow:0 5px 20px #27432e1c;backdrop-filter:blur(8px);font-size:calc(var(--ui-size) - 2px);line-height:1.4;pointer-events:none;z-index:5;overflow-wrap:anywhere}
+#map .tooltip[hidden]{display:none}
+.map-tip-name{font-weight:500}.map-tip-period{font-size:calc(var(--ui-size) - 3px);color:#68746a}.map-tip-value{font-weight:400;line-height:1.5}

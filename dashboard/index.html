@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Healthcare Supply Atlas | 가상 데이터 데모</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="demo-data.js"></script>
+<script defer src="display-scales.js"></script>
+<script defer src="frame-layout.js"></script>
+<script defer src="app.js"></script>
+<script defer src="region-palettes.js"></script>
+<script defer src="option-typography.js"></script>
+<script defer src="editor.js"></script>
+<link rel="stylesheet" href="editor.css">
+<link rel="stylesheet" href="third-results.css">
+<link rel="stylesheet" href="third-map.css">
+<link rel="stylesheet" href="selection-style-editor.css">
+<script defer src="selection-style-editor.js"></script>
+<link rel="stylesheet" href="fourth-ui.css">
+<link rel="stylesheet" href="fifth-ui.css">
+<link rel="stylesheet" href="sixth-ui.css">
+<script defer src="trend-tooltip.js"></script>
+</head>
+<body>
+<div class="app-frame"><div class="topline"><div class="scope"><button id="settings-toggle" aria-label="분석 설정 접기" aria-expanded="true">설정</button><span class="site-name"><span class="site-name-en">Healthcare Supply Atlas</span><span class="site-name-divider" aria-hidden="true">|</span><span class="site-name-ko">지역 의료공급 지도 · 가상 데이터 데모</span></span></div><div class="top-actions" id="design-actions"></div></div><main id="workspace" class="workspace">
+<aside class="settings-panel" aria-label="분석 설정"><div class="settings-heading"><h2>분석 설정</h2><p>지도와 수치는 모두 예시입니다.</p></div><div id="controls"></div><button id="examples">예시 지역 3곳 불러오기</button></aside>
+<section class="map-panel" aria-label="전국 지도 영역"><div class="map-head"><h2 id="map-title"></h2><span id="period"></span></div><div id="map"></div><div id="legend"></div><div class="map-foot"><div><button id="zoom-in" aria-label="지도 확대"><svg class="ui-icon" data-icon="plus" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id="zoom-out" aria-label="지도 축소"><svg class="ui-icon" data-icon="minus" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button id="zoom-reset"><svg class="ui-icon" data-icon="fit" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>전국 보기</button></div></div></section>
+<section class="result-panel" aria-label="지역 상세 및 비교 결과"><div class="result-heading"><div id="selection"></div><div id="notice" role="status" aria-live="polite"></div></div><div id="result-scroll" tabindex="0" aria-label="결과 상세 스크롤 영역"><section id="analysis" class="analysis"></section><details id="national"><summary>전국 순위표 · 지역유형별 결과</summary><div id="national-content"></div></details><details class="methods"><summary>데모와 연구 기준 안내</summary>
+<div class="methods-content">
+<section class="method-section"><h3>예시 데이터</h3>
+<p class="method-summary">이 지도는 227개 가상 지역을 육각형으로 그렸습니다. 시도 이름은 검색 기능을 보여주기 위해 사용했습니다. 기관 수, 거리, 순위와 CSV의 모든 수치는 시연용입니다.</p></section>
+<section class="method-section"><h3>연구에서 사용한 기준</h3>
+<p class="method-summary">의원·병원·종합병원·보건소·보건의료원의 합계가 기준연도보다 3년 뒤 3% 이상 줄면 공급 감소 위험으로 분류했습니다.</p>
+<p class="method-summary">가장 가까운 의료기관까지의 인구가중 평균 직선거리가 3년 뒤 3% 이상이면서 100m 이상 늘면 거리 악화로 분류했습니다.</p></section>
+<details class="method-detail" id="detailed-methods"><summary>예시 순위 읽는 법</summary><div class="method-detail-body">
+<section class="method-section"><h3>후속 평가</h3><p>2021년과 2022년의 점수 상위 23곳을 뽑아 3년 후 기관 수와 비교합니다. 지역 유형을 바꿔도 전체 순위는 유지됩니다.</p></section>
+<section class="method-section"><h3>2028 미래 전망</h3><p>2025년 기준 예시 점수 상위 46곳 중 거리도 상위 30%에 속한 곳을 표시합니다. 2028년 관측값은 비워 두었습니다.</p></section>
+<section class="method-section"><h3>지도 해석</h3><p>빗금은 분석에서 제외한 서울을 나타냅니다. 타일의 위치와 크기는 실제 행정경계와 무관합니다. CSV의 sample 열은 예시 자료임을 뜻합니다.</p></section>
+</div></details>
+<p class="map-source">실제 연구 결과는 <a href="https://medical-supply-heejoo-2026.ruralsong8.chatgpt.site/" target="_blank" rel="noopener noreferrer">Healthcare Supply Atlas</a>에서 확인하세요.</p>
+</div></details></div></section>
+</main></div></body></html>

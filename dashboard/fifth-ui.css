@@ -1,0 +1,26 @@
+/* Fifth directive v8. All lengths are in the preserved design canvas. */
+/* §2: the two section breaks are both 36px; bar internals stay unchanged. */
+#analysis[data-mode=evaluation]>.table-wrap+.distance-chart-section{margin-top:36px}
+/* §3: preserve score precision; keep the rank phrase on its own complete line. */
+.map-tip-line{display:block}
+.map-tip-line+.map-tip-line{white-space:nowrap}
+/* §4: the national offset remains constant across camera states, avoiding an
+   anchor jump when wheel zoom first leaves the default view. */
+.map-svg{transform:translateY(var(--national-map-offset))}
+#map{touch-action:none;cursor:grab;user-select:none}
+#map.is-dragging,#map.is-dragging .map-svg #map-boundaries path{cursor:grabbing}
+/* §5: move the whole filter block, preserving its internal and lower spacing. */
+#national-content{padding-top:6px}
+/* §6: align to the actual rendered Y-label union, not a guessed fixed indent. */
+.chart-options+.series-legend{margin-left:var(--trend-axis-label-inset,0px);padding-left:0;width:calc(100% - var(--trend-axis-label-inset,0px));margin-bottom:18px}
+/* §7: one continuous rounded card, never a separate shadow for each cell. */
+#analysis .year-detail-table .current-year-row{position:relative;z-index:1;background:#fff;border:0;border-radius:8px;box-shadow:0 3px 12px rgba(0,0,0,.08)}
+.year-detail-table>.table-wrap{overflow:visible}
+#analysis .year-detail-table .current-year-row td{background:#fff;border:0;box-shadow:none;font-weight:500}
+#analysis .year-detail-table .current-year-row td:first-child{border-radius:8px 0 0 8px}
+#analysis .year-detail-table .current-year-row td:last-child{border-radius:0 8px 8px 0}
+/* §8: notice contributes no space when absent. Existing typography is inherited. */
+#notice:empty{display:none;margin:0;padding:0}
+#notice:not(:empty){margin:18px 0 0;padding:0;background:none;border:0;box-shadow:none}
+.has-selection .result-heading:has(#notice:not(:empty)){padding-bottom:0}
+.has-selection:has(#notice:not(:empty)) #result-scroll{padding-top:26px}

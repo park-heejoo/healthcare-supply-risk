@@ -1,0 +1,14 @@
+/* Sixth directive: presentation only, with the existing design canvas intact. */
+.result-panel{position:relative}
+.trend-tooltip{
+ position:absolute;z-index:12;pointer-events:none;box-sizing:border-box;
+ width:max-content;max-width:calc(100% - 24px);padding:10px 12px;
+ border:0;border-radius:11px;background:#fff;color:var(--ink);
+ box-shadow:0 4px 14px rgba(0,0,0,.08);
+ font-family:SUIT,sans-serif;font-size:calc(var(--ui-size) - 2px);
+ font-weight:400;line-height:1.6;letter-spacing:-.01em;
+ word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;
+}
+.method-detail-body .method-sentence{
+ display:block;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;
+}
