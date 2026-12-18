@@ -4,11 +4,11 @@
 
 **3년 뒤 의료기관 수가 3% 이상 줄어들 지역을 미리 찾을 수 있을까?** 서울을 제외한 227개 시군구를 대상으로, 지역별 의료기관 수와 개폐업 이력, 인구 구조, 지리적 접근성을 활용해 공급 감소 위험을 예측했다.
 
-[연구 대시보드 열기](https://medical-supply-heejoo-2026.ruralsong8.chatgpt.site/?lang=ko) · [대시보드 소스와 예제](dashboard/) · [연구 설계와 변수 비교](docs/study-design.md) · [지역 유형별 성능 분석](docs/analysis.md)
+[연구 대시보드 열기](https://park-heejoo.github.io/healthcare-supply-risk/?lang=ko) · [대시보드 소스와 예제](dashboard/) · [연구 설계와 변수 비교](docs/study-design.md) · [지역 유형별 성능 분석](docs/analysis.md)
 
 후속 평가에서 팀이 선정한 조합의 평균정밀도(AP)는 **0.522**로, 인구 규모만 사용한 기준선의 **0.366**보다 높았다. 그러나 매년 전국 위험 점수 상위 23곳만 선정하면 실제로 의료기관 수가 3% 이상 줄어든 **시·구 사례 22건을 모두 놓쳤다**. 같은 지역이라도 기준연도가 다르면 별도 사례로 집계했다.
 
-[![Healthcare Supply Atlas 연구 화면. 왼쪽에서 연도와 지표를 고르고 지도에서 최대 세 지역을 선택해 비교한다.](assets/healthcare-supply-atlas.jpg)](https://medical-supply-heejoo-2026.ruralsong8.chatgpt.site/?lang=ko)
+[![Healthcare Supply Atlas 연구 화면. 왼쪽에서 연도와 지표를 고르고 지도에서 최대 세 지역을 선택해 비교한다.](assets/healthcare-supply-atlas.jpg)](https://park-heejoo.github.io/healthcare-supply-risk/?lang=ko)
 
 *위 화면을 누르면 실제 연구 자료를 시각화한 Healthcare Supply Atlas가 열린다. 저장소에 포함된 실행 예제는 가상 자료를 사용한다.*
 

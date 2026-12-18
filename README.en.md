@@ -4,11 +4,11 @@
 
 **Which areas are likely to lose at least 3% of their healthcare facilities over the next three years?** We ranked 227 cities, counties and districts in South Korea, excluding Seoul, using facility counts, opening and closure records, demographics and measures of geographic access.
 
-[Open the research dashboard](https://medical-supply-heejoo-2026.ruralsong8.chatgpt.site/?lang=en) · [Dashboard code and demo](dashboard/) · [Study design (Korean)](docs/study-design.md) · [Performance by area type (Korean)](docs/analysis.md)
+[Open the research dashboard](https://park-heejoo.github.io/healthcare-supply-risk/?lang=en) · [Dashboard code and demo](dashboard/) · [Study design (Korean)](docs/study-design.md) · [Performance by area type (Korean)](docs/analysis.md)
 
 In the follow-up evaluation, the model the team selected achieved an average precision (AP) of **0.522**, compared with **0.366** for a population-only baseline. Yet when we flagged the 23 highest-scoring areas nationwide each year, **none of the 22 city or district cases** that met the decline threshold appeared on the list. We counted each area in each year as a separate case.
 
-[![Healthcare Supply Atlas showing the study map. Select a year and a metric on the left, then compare up to three areas on the map.](assets/healthcare-supply-atlas.jpg)](https://medical-supply-heejoo-2026.ruralsong8.chatgpt.site/?lang=en)
+[![Healthcare Supply Atlas showing the study map. Select a year and a metric on the left, then compare up to three areas on the map.](assets/healthcare-supply-atlas.jpg)](https://park-heejoo.github.io/healthcare-supply-risk/?lang=en)
 
 *Click the screenshot to open Healthcare Supply Atlas in English and explore the study data. The examples bundled with this repository use synthetic data.*
 
