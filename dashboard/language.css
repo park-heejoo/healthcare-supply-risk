@@ -1,0 +1,106 @@
+/* The existing top-line stays at its original height in both languages. */
+.language-switch {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  height: 32px;
+  padding: 0 3px;
+  border-radius: 30px;
+  background: rgb(255 255 255 / .52);
+  box-shadow: 0 2px 9px rgb(40 65 46 / .06);
+  color: #819184;
+  font-size: calc(var(--ui-size) - 3px);
+  line-height: 1;
+}
+.language-switch button {
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: .01em;
+  width: 43px;
+  height: 28px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  border-radius: 22px;
+  background: transparent;
+  color: #59675e;
+}
+.language-switch button[aria-pressed=true] {
+  color: #27553d;
+  font-weight: 650;
+  background: rgb(255 255 255 / .83);
+  box-shadow: 0 1px 4px rgb(40 65 46 / .06);
+}
+.language-switch button:hover:enabled {background:#ffffffb8;color:#27553d}
+.language-switch button:focus-visible {outline:2px solid #4e755d;outline-offset:2px}
+.language-switch > span {margin-inline:3px;user-select:none;font-weight:400}
+
+/* Local adjustments within the established fixed canvas. */
+html[lang=en] .site-name .site-name-ko {letter-spacing:-.01em}
+html[lang=en] .settings-panel select:not(#year) {
+  padding-left:14px;padding-right:31px;
+  font-size:min(var(--ui-size),17px);background-position:right 12px center;
+}
+html[lang=en] .settings-heading p {white-space:normal}
+html[lang=en] .search-results button {overflow-wrap:break-word;line-height:1.4}
+html[lang=en] .empty-analysis h2 {text-wrap:balance;font-size:calc(var(--ui-size) + 11px)}
+html[lang=en] .empty-paths span {white-space:normal}
+html[lang=en] .empty-paths > div {padding-inline:19px}
+html[lang=en] #map .tooltip {max-width:min(440px,calc(100% - 16px));width:max-content}
+/* English count and net-change keys fit the standard first-row spacing. */
+html[lang=en] .legend-primary:is([data-metric="n"],[data-metric="delta"]) {column-gap:24px}
+html[lang=en] .legend-primary[data-metric=outcome] {
+  display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 24px;
+}
+html[lang=en] .legend-primary[data-metric=outcome] > .legend-item {grid-column:auto}
+html[lang=en] .legend-primary[data-metric=outcome] .legend-tail {grid-column:1/-1}
+html[lang=en] .legend-primary[data-metric=outcome] .legend-item:nth-child(odd) .legend-tooltip,
+html[lang=en] .legend-tail .legend-item .legend-tooltip {left:0;right:auto}
+html[lang=en] .legend-primary[data-metric=outcome] .legend-item:nth-child(even) .legend-tooltip {left:auto;right:0}
+html[lang=en] .selection {gap:12px 12px}
+html[lang=en] .tag {padding-inline:11px;gap:7px;font-size:min(calc(var(--ui-size) - 2px),16.5px)}
+html[lang=en] .series-legend span {max-width:100%}
+html[lang=en] .series-legend span::before {flex:none}
+html[lang=en] .series-legend i {flex:none}
+html[lang=en] .distance-three-column .distance-region {word-break:normal;overflow-wrap:break-word}
+html[lang=en] .region-label {display:inline-block;word-break:normal;overflow-wrap:anywhere;max-width:100%}
+html[lang=en] #analysis .table-wrap :is(td,th),
+html[lang=en] #national-content .table-wrap :is(td,th) {
+  font-size:min(calc(var(--ui-size) - 2px),16.5px);
+  word-break:normal;
+  padding-inline:6px;
+}
+html[lang=en] #analysis .table-wrap :is(td,th):first-child,
+html[lang=en] #national-content .table-wrap :is(td,th):first-child {padding-left:13px}
+html[lang=en] #analysis .table-wrap :is(td,th):last-child,
+html[lang=en] #national-content .table-wrap :is(td,th):last-child {padding-right:10px}
+html[lang=en] #analysis .table-wrap .numeric-group {max-width:100%}
+html[lang=en] #analysis .supply-table .numeric-group {white-space:normal;word-break:normal}
+html[lang=en] #analysis .seed-cell .seed-score {font-size:inherit}
+html[lang=en] #national-content .national-table button {padding:5px 2px;word-break:normal}
+html[lang=en] #national-content .national-filters select {padding-inline:12px 32px;background-position:right 11px center;font-size:16px}
+html[lang=en] #national-content .national-filters.multiple-filters label {flex-basis:135px}
+html[lang=en] #national-content .national-filters #download-all {font-size:15px}
+html[lang=en] #analysis .chart-options select {font-size:min(var(--ui-size),18px)}
+html[lang=en] .chart-unit {font-size:calc(var(--ui-size) - 3px)}
+html[lang=en] .metric-strip.single-summary .metric-summary-cell {padding-inline:14px}
+
+html[lang=en] .legend-primary:is([data-metric=worse],[data-metric=priority]) .legend-item .legend-tooltip {left:0;right:auto}
+html[lang=en] #analysis .forecast-table th {text-wrap:balance}
+html[lang=en] #analysis .table-wrap .region-label {hyphens:manual}
+html[lang=en] .empty-analysis .mode-explanation p {text-wrap:pretty}
+/* Fit only the two pre-existing labels that overflow their closed controls.
+   Retain the original text, menu size, canvas, positioning and font family. */
+html[lang=ko] #metric:has(option[value="rate"]:checked) {
+  font-size:15px;padding-left:12px;padding-right:27px;background-position:right 10px center
+}
+html[lang=ko].frame-small #metric:has(option[value="outcome"]:checked) {
+  font-size:18px;padding-left:15px;padding-right:30px;background-position:right 12px center
+}
+html[lang=ko] #metric:is(:has(option[value="rate"]:checked),:has(option[value="outcome"]:checked)) option {
+  font-size:calc(var(--ui-size) * var(--frame-scale))
+}
+
+/* Keep the main heading on one line when small frames enlarge other labels. */
+html[lang=en].frame-small .settings-heading h2 {font-size:min(calc(var(--ui-size) + 10px),28px)}

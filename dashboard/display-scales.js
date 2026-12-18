@@ -35,14 +35,14 @@
     const {mode, metric} = options;
     const greens = defaults.map((fallback, i) => css('--map-' + (i + 1), fallback));
     let categories;
-    if (metric === 'outcome') categories = [[0, '비위험 · 미선정', '#e7eeea'], [1, '비위험 · 선정', '#c9a56e'], [2, '위험 · 미선정', '#b7737b'], [3, '위험 · 선정', greens[4]]];
+    if (metric === 'outcome') categories = [[0, '미충족 · 미선정', '#e7eeea'], [1, '미충족 · 선정', '#c9a56e'], [2, '충족 · 미선정', '#b7737b'], [3, '충족 · 선정', greens[4]]];
     if (metric === 'worse') categories = [[0, '기준 미충족', greens[1]], [1, '기준 충족', '#b7737b']];
     if (metric === 'priority') categories = [[false, '우선관리 비해당', greens[1]], [true, '우선관리 후보', greens[4]]];
     if (categories) return {
       kind: 'categorical', thresholds: [],
       fill: value => value == null ? missing : (categories.find(c => c[0] === value) || [null, null, missing])[2],
       legend: categories.map(c => [c[2], c[1], c[1]]),
-      hint: metric === 'outcome' ? '선정: 전국 상위 23곳 · 위험: 실제 3년·3% 이상 감소' : metric === 'worse' ? '거리 악화: 3% 이상이면서 100m 이상 증가' : '점수 상위 46곳 ∩ 2025 거리 상위 30%'
+      hint: metric === 'outcome' ? '모의 점수 상위 23곳 선정 여부와 3년간 기관 수 3% 이상 감소 여부' : metric === 'worse' ? '거리 악화: 3% 이상이면서 100m 이상 증가' : '점수 상위 46곳 ∩ 2025 거리 상위 30%'
     };
     if (metric === 'rank') {
       const thresholds = [23, 46, 91, 136];

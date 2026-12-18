@@ -53,11 +53,12 @@
   if(typeof window!=='undefined')window.MedicalSelectionStyle=api;
   if(typeof window==='undefined'||window.__SELECTION_STYLE_TEST__)return;
 
+  const localize=node=>window.AtlasEditorI18n?.localize(node);
   let current=defaults(),enabled=false,opened=false,loaded=false,lastFocus=null;
   const root=document.documentElement;
   const $=selector=>document.querySelector(selector);
   const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  function status(message){const node=$('#selection-style-status');if(node)node.textContent=message;}
+  function status(message){const node=$('#selection-style-status');if(node){node.textContent=message;localize(node);}}
   function matchingPreset(){return PRESETS.find(p=>JSON.stringify(p.regions)===JSON.stringify(current.regions))?.id||'custom';}
   function apply(next,persist=true){
     current=validate(next);
@@ -78,11 +79,13 @@
   function reset(){apply(defaults());status('미리보기 초기 색상과 마커 설정으로 되돌렸습니다.');}
   function regionName(slot){
     const tag=document.querySelector('.tag[data-color-slot="'+slot+'"] span');
+    const code=tag?.closest?.('[data-remove]')?.dataset.remove;
+    if(code&&root.lang==='en'&&window.AtlasPlaces)return window.AtlasPlaces.full(code);
     return tag?tag.textContent:'지역 '+slot+' · 미선택';
   }
   function syncNames(){
     if(!enabled)return;
-    for(let slot=1;slot<=3;slot++){const node=$('#selection-style-region-'+slot);if(node)node.textContent=regionName(slot);}
+    for(let slot=1;slot<=3;slot++){const node=$('#selection-style-region-'+slot);if(node){node.textContent=regionName(slot);localize(node);}}
   }
   function syncFields(){
     if(!enabled)return;
@@ -99,7 +102,7 @@
     const halo=$('#selection-style-halo');if(halo)halo.checked=current.marker.halo;
     const preset=$('#selection-style-preset');if(preset)preset.value=matchingPreset();
     const note=$('#selection-style-preset-note');if(note)note.textContent=PRESETS.find(p=>p.id===matchingPreset())?.note||'사용자 설정 · 선택 칩의 색상과 연구 데이터는 변경되지 않습니다.';
-    syncNames();
+    localize(note);syncNames();
   }
   function close(){
     if(!enabled)return;opened=false;$('#selection-style-panel').hidden=true;
@@ -115,7 +118,7 @@
   function create(){
     const container=document.createElement('div');container.id='selection-style-editor';
     container.innerHTML=`<button type="button" id="selection-style-toggle" aria-expanded="false" aria-controls="selection-style-panel">선택 표시 편집</button><aside id="selection-style-panel" hidden role="dialog" aria-modal="false" aria-labelledby="selection-style-title"><header><div><h2 id="selection-style-title">선택 표시 편집</h2><p>미리보기 전용 · 칩 디자인 고정</p></div><button id="selection-style-close" type="button" aria-label="선택 표시 편집 닫기">×</button></header><div class="selection-style-body"><label class="selection-style-preset-label" for="selection-style-preset">색상 후보</label><select id="selection-style-preset">${PRESETS.map(p=>`<option value="${p.id}">${escape(p.name)}</option>`).join('')}<option value="custom" disabled>사용자 설정</option></select><p id="selection-style-preset-note"></p>${current.regions.map((_,i)=>`<fieldset><legend><i class="selection-style-chip-dot" data-slot="${i+1}" aria-hidden="true"></i><span id="selection-style-region-${i+1}">${escape(regionName(i+1))}</span></legend>${colorField(i,'map','지도')}${colorField(i,'graph','그래프')}${colorField(i,'name','지역명')}</fieldset>`).join('')}<fieldset class="selection-style-marker-fields"><legend>지도 표시 크기</legend>${[['size','마커 지름'],['outlineWidth','마커 흰 외곽선'],['highlightWidth','행정구역 강조선']].map(([key,label])=>`<label for="selection-style-${key}"><span>${label}</span><output id="selection-style-${key}-value">${current.marker[key]} px</output></label><input id="selection-style-${key}" data-style-marker="${key}" type="range" min="${MARKER[key].min}" max="${MARKER[key].max}" step="${MARKER[key].step}" value="${current.marker[key]}">`).join('')}<label class="selection-style-checkbox"><input id="selection-style-halo" type="checkbox" checked>행정구역 경계의 흰 보조선</label></fieldset></div><footer><div class="selection-style-actions"><button type="button" id="selection-style-reset">초기화</button><button type="button" id="selection-style-copy">설정 복사</button><button type="button" id="selection-style-export">JSON 내보내기</button></div><p id="selection-style-status" role="status" aria-live="polite">A 색상은 확정되었습니다. 마커 세부 치수는 검토용입니다.</p><textarea id="selection-style-copy-fallback" readonly hidden aria-label="복사할 선택 표시 설정"></textarea></footer></aside>`;
-    document.body.append(container);
+    document.body.append(container);localize(container);
     $('#selection-style-toggle').onclick=()=>opened?close():open();
     $('#selection-style-close').onclick=close;
     $('#selection-style-panel').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close();}});
@@ -143,6 +146,9 @@
     if(!loaded){loaded=true;try{const saved=localStorage.getItem(STORAGE);if(saved)current=validate(JSON.parse(saved));else{const previous=localStorage.getItem('medical-selection-preview-v1');if(previous)current.marker=validate(JSON.parse(previous)).marker;}}catch(_){status('저장된 설정을 읽지 못해 초기값을 사용합니다.');}}
     apply(current,false);document.addEventListener('medical:render',syncNames);
   }
+  document.addEventListener?.('atlas:language',()=>{
+    if(enabled){syncNames();localize($('#selection-style-editor'));}
+  });
   function disable(){
     if(!enabled)return;close();$('#selection-style-editor').remove();enabled=false;document.removeEventListener('medical:render',syncNames);
   }

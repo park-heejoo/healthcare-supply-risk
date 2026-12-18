@@ -79,6 +79,7 @@
  document.addEventListener('keydown',event=>{if(event.key==='Escape')hide();});
  document.addEventListener('scroll',hide,{capture:true,passive:true});
  document.addEventListener('medical:render',hide);
+ document.addEventListener('atlas:language',()=>{hide();tooltip.textContent='';});
  document.addEventListener('design:change',hide);
  window.addEventListener('resize',hide);
  window.addEventListener('blur',hide);

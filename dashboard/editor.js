@@ -83,6 +83,7 @@
   // The final public design opens without editor controls; opt in with ?design=1.
   if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('design')!=='1')return;
   const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const localize=node=>window.AtlasEditorI18n?.localize(node);
   let design=defaults(), history=[clone(design)], position=0, open=false,picking=false,scope='global',selected='settings-panel',activeGroup='background',hovered=null,presentation=false;
   const style=document.createElement('style');style.id='medical-component-design';document.head.append(style);
   function rgb(hex){return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)).join(',');}
@@ -112,7 +113,7 @@
   function undo(){if(position>0){design=clone(history[--position]);apply();renderFields();status('이전 디자인으로 되돌렸습니다.');}}
   function redo(){if(position<history.length-1){design=clone(history[++position]);apply();renderFields();status('변경 사항을 다시 적용했습니다.');}}
   function syncUndo(){const a=$('#de-undo'),b=$('#de-redo');if(a)a.disabled=position===0;if(b)b.disabled=position===history.length-1;}
-  function status(text){const node=$('#de-status');if(node)node.textContent=text;}
+  function status(text){const node=$('#de-status');if(node){node.textContent=text;localize(node);}}
   function computedValue(def,component){
     const node=$(component.selector);if(!node)return def.default;
     const s=getComputedStyle(node),key=def.id;
@@ -130,7 +131,7 @@
     if(scope!=='global'||activeGroup!=='selection')return;
     const values=Object.fromEntries(REGION_KEYS.map(key=>[key,readField(GLOBAL[key])])),id=matchingRegionPalette(values);
     document.querySelectorAll('[data-region-palette]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.regionPalette===id)));
-    const label=$('#de-palette-state');if(label)label.textContent=id==='custom'?'현재 적용: 사용자 지정 색상':'현재 적용: '+REGION_PALETTES.find(p=>p.id===id).name;
+    const label=$('#de-palette-state');if(label)label.textContent=id==='custom'?'현재 적용: 사용자 지정 색상':'현재 적용: '+REGION_PALETTES.find(p=>p.id===id).name;localize(label);
   }
   function setRegionPalette(id){
     const next=withRegionPalette(design,id);commit(next);renderFields();
@@ -151,6 +152,7 @@
     $('#de-fields').querySelectorAll('[data-number]').forEach(input=>{input.addEventListener('input',()=>{const d=fs.find(f=>f.id===input.dataset.number),value=Number(input.value);if(input.value.trim()!==''&&!input.validity?.badInput&&validValue(value,d))updateField(input.dataset.number,value);});input.addEventListener('change',()=>updateField(input.dataset.number,input.value.trim()===''?NaN:Number(input.value)));});
     $('#de-fields').querySelectorAll('[data-hex]').forEach(input=>{input.addEventListener('input',()=>{if(/^#[0-9a-f]{6}$/i.test(input.value))updateField(input.dataset.hex,input.value.toLowerCase());});input.addEventListener('change',()=>{if(/^#[0-9a-f]{6}$/i.test(input.value))updateField(input.dataset.hex,input.value.toLowerCase());else{status('색상은 #RRGGBB 형식으로 입력하세요.');renderFields();}});});
     $('#de-fields').querySelectorAll('[data-reset]').forEach(b=>b.addEventListener('click',()=>{const next=clone(design),key=b.dataset.reset;if(scope==='global')next.global[key]=GLOBAL[key].default;else{delete next.components[selected]?.[key];if(next.components[selected]&&!Object.keys(next.components[selected]).length)delete next.components[selected];}commit(next);renderFields();status('해당 속성을 초기화했습니다.');}));
+    localize($('#de-fields'));localize($('#de-scope-note'));localize($('#de-component-state'));
     syncUndo();
   }
   function updateField(key,value){const def=scope==='global'?GLOBAL[key]:types[COMPONENTS[selected].type].find(d=>d.id===key);if(!validValue(value,def)){status('허용 범위 안의 값을 입력하세요.');renderFields();return;}
@@ -178,10 +180,10 @@
     return null;
   }
   function highlight(node){if(hovered)hovered.classList.remove('de-selected-element');hovered=node;if(hovered)hovered.classList.add('de-selected-element');}
-  function setPicking(value){picking=value;document.body.classList.toggle('de-picking',value);const b=$('#de-pick');if(b){b.classList.toggle('active',value);b.textContent=value?'선택 중 · 화면의 요소를 클릭하세요':'화면에서 요소 선택';b.setAttribute('aria-pressed',String(value));}if(!value)highlight(null);}
+  function setPicking(value){picking=value;document.body.classList.toggle('de-picking',value);const b=$('#de-pick');if(b){b.classList.toggle('active',value);b.textContent=value?'선택 중 · 화면의 요소를 클릭하세요':'화면에서 요소 선택';b.setAttribute('aria-pressed',String(value));localize(b);}if(!value)highlight(null);}
   function setOpen(value){open=value;$('#design-editor').hidden=!open;$('#design-edit-trigger').setAttribute('aria-expanded',String(open));if(!open){setPicking(false);$('#design-edit-trigger').focus();}else{renderFields();$('#de-close').focus();}}
   function setPresentation(value){presentation=value;if(value)setOpen(false);document.body.classList.toggle('presentation-mode',value);$('#design-tools').hidden=value;if(value)document.documentElement.requestFullscreen?.().catch(()=>{});else if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});}
-  function exportJSON(){const payload=JSON.stringify({...design,name:'의료공급 디자인',savedAt:new Date().toISOString()},null,2);$('#de-json').value=payload;$('#de-transfer').open=true;status('JSON을 준비했습니다. 복사하거나 파일로 내려받을 수 있습니다.');return payload;}
+  function exportJSON(){const payload=JSON.stringify({...design,name:window.AtlasEditorI18n?.translate('의료공급 디자인')||'의료공급 디자인',savedAt:new Date().toISOString()},null,2);$('#de-json').value=payload;$('#de-transfer').open=true;status('JSON을 준비했습니다. 복사하거나 파일로 내려받을 수 있습니다.');return payload;}
   function downloadJSON(){const payload=exportJSON(),url=URL.createObjectURL(new Blob([payload],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='medical-design-settings.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
   function importText(text){if(text.length>150000)throw Error('설정 파일이 너무 큽니다. 150KB 이하만 지원합니다.');const next=validate(JSON.parse(text));commit(next);renderFields();status('검증된 디자인 설정을 불러왔습니다.');}
   function save(){try{localStorage.setItem(STORAGE,JSON.stringify(design));status('현재 브라우저에 디자인을 저장했습니다. 다른 기기로 옮길 때는 JSON을 내보내세요.');}catch(e){status('이 환경에서는 브라우저 저장이 제한됩니다. JSON 내보내기를 사용하세요.');}}
@@ -202,6 +204,10 @@
       <button id="de-reset-all" class="de-reset-all" type="button">전체 디자인을 초기값으로</button></div>
       <div id="de-status" role="status" aria-live="polite">디자인 변경은 현재 브라우저 화면에만 적용됩니다.</div>`;
     document.body.append(panel);
+    // Reuse all existing form elements, including input values, undo history and focus.
+    const localizeEditor=()=>{localize(host);localize(panel);};
+    localizeEditor();
+    document.addEventListener('atlas:language',localizeEditor);
     $('#design-edit-trigger').onclick=()=>setOpen(!open);$('#design-present').onclick=()=>setPresentation(true);$('#de-close').onclick=()=>setOpen(false);$('#de-undo').onclick=undo;$('#de-redo').onclick=redo;
     panel.querySelectorAll('[data-scope]').forEach(b=>b.onclick=()=>{scope=b.dataset.scope;setPicking(false);renderFields();});$('#de-group').onchange=e=>{activeGroup=e.target.value;renderFields();};$('#de-component').onchange=e=>chooseComponent(e.target.value);$('#de-pick').onclick=()=>setPicking(!picking);
     $('#de-reset-component').onclick=()=>{const next=clone(design);delete next.components[selected];commit(next);renderFields();status('이 요소의 개별 설정을 초기화했습니다.');};
@@ -210,11 +216,11 @@
     $('#de-file').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>150000)throw Error('설정 파일은 150KB 이하여야 합니다.');const text=await f.text();importText(text);$('#de-json').value=text;}catch(err){status('가져오기 실패: '+err.message);}finally{e.target.value='';}};
     $('#de-copy').onclick=async()=>{const text=$('#de-json').value||exportJSON();try{await navigator.clipboard.writeText(text);status('디자인 JSON을 복사했습니다.');}catch(e){$('#de-json').focus();$('#de-json').select();status('JSON을 선택했습니다. Ctrl+C로 복사하세요.');}};
     $('#de-reset-all').onclick=()=>{commit(defaults());renderFields();status('전체 디자인을 초기화했습니다. 실행 취소로 복원할 수 있습니다.');};
-    document.addEventListener('pointerover',e=>{if(!picking||e.target.closest('#design-editor, #design-tools'))return;const found=findComponent(e.target);highlight(found?.el||null);},true);
-    document.addEventListener('click',e=>{if(!picking||e.target.closest('#design-editor, #design-tools'))return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();const found=findComponent(e.target);if(found)chooseComponent(found.entry.id);else status('이 요소는 직접 편집하지 않습니다. 컴포넌트 목록에서 선택하세요.');},true);
+    document.addEventListener('pointerover',e=>{if(!picking||e.target.closest('#design-editor, #design-tools, #design-actions'))return;const found=findComponent(e.target);highlight(found?.el||null);},true);
+    document.addEventListener('click',e=>{if(!picking||e.target.closest('#design-editor, #design-tools, #design-actions'))return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();const found=findComponent(e.target);if(found)chooseComponent(found.entry.id);else status('이 요소는 직접 편집하지 않습니다. 컴포넌트 목록에서 선택하세요.');},true);
     document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(presentation){setPresentation(false);return;}if(picking){setPicking(false);return;}if(open)setOpen(false);}if(open&&(e.ctrlKey||e.metaKey)&&!e.target.matches('input, textarea, select')){if(e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo();}else if(e.key.toLowerCase()==='y'){e.preventDefault();redo();}}});
     document.addEventListener('fullscreenchange',()=>{if(presentation&&!document.fullscreenElement)setPresentation(false);});
-    document.addEventListener('medical:render',()=>{if(picking)highlight(null);if(open&&scope==='component'){const n=$('#de-component-state');if(n)n.textContent=$(COMPONENTS[selected].selector)?'현재 화면에 표시된 요소입니다.':'현재 화면에는 없습니다. 해당 요소가 나타날 때 적용됩니다.';}});
+    document.addEventListener('medical:render',()=>{if(picking)highlight(null);if(open&&scope==='component'){const n=$('#de-component-state');if(n)n.textContent=$(COMPONENTS[selected].selector)?'현재 화면에 표시된 요소입니다.':'현재 화면에는 없습니다. 해당 요소가 나타날 때 적용됩니다.';localize(n);}});
     // Deliberately do not auto-load: every first visit starts from the reviewed design.
     apply(false);renderFields();
   }

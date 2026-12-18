@@ -1,0 +1,16 @@
+/* Opt-in editing panels only. Form labels retain their size as text wraps. */
+:lang(en) #design-editor :is(.de-note, .de-help p, #de-status, .de-palette-name),
+:lang(en) #selection-style-panel :is(legend, #selection-style-status) {
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+:lang(en) #selection-style-panel .selection-style-color-row {
+  grid-template-columns:82px 35px minmax(0,1fr);
+}
+:lang(en) #selection-style-panel .selection-style-actions button {
+  padding-inline:7px;
+}
+:lang(en) #selection-style-panel .selection-style-checkbox {
+  line-height:1.4;
+}
+:lang(en) #selection-style-halo { flex:none; }
